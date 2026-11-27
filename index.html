@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3EADB" />
+  <title>給辛苦練習的妳們｜一封特別的慰勞信</title>
+
+  <!-- Google Fonts: 溫潤明體與手寫楷體搭配優雅襯線英文字 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 柔和暖光與紙質氛圍背景層 -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="sunbeam"></div>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- 飄浮微光與開啟慶祝特效畫布 -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頂部功能列（音效開關） -->
+  <header class="top-bar">
+    <button
+      id="sound-toggle"
+      class="pill-btn sound-btn"
+      type="button"
+      aria-label="切換輕柔音效"
+      aria-pressed="true"
+      title="切換輕柔音效"
+    >
+      <span class="sound-icon sound-icon--on" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </span>
+      <span class="sound-icon sound-icon--off" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </span>
+      <span class="sound-label">音效已開</span>
+    </button>
+  </header>
+
+  <!-- 主舞台 -->
+  <main class="stage" id="stage" data-state="closed">
+    <!-- ==================== 1. 信封畫面 ==================== -->
+    <section class="envelope-scene" id="envelope-scene" aria-label="慰勞信封">
+      <!-- 信封上方溫馨小標 -->
+      <div class="scene-intro">
+        <span class="intro-eyebrow" id="env-top-label">FOR THE TEAM</span>
+        <h1 class="intro-recipient" id="env-recipient">致 全力以赴的妳們</h1>
+        <p class="intro-subtext" id="env-subtext">辛苦了，請拆開這份小小心意</p>
+      </div>
+
+      <!-- 3D 互動信封本體（支援點擊與向上滑動） -->
+      <div
+        class="envelope-interactive"
+        id="envelope-interactive"
+        role="button"
+        tabindex="0"
+        aria-label="點擊或向上滑動以開啟信封"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope-body" id="envelope-body">
+          <!-- 信封背面與內襯底色 -->
+          <div class="envelope-back" aria-hidden="true">
+            <div class="envelope-lining-pattern"></div>
+          </div>
+
+          <!-- 藏在信封內的信紙預覽（拉開時會往上抽出） -->
+          <div class="letter-preview" id="letter-preview" aria-hidden="true">
+            <div class="letter-preview-inner">
+              <div class="preview-crest">
+                <svg viewBox="0 0 48 24" fill="none">
+                  <path d="M24 3L25.6 8.2L31 9.5L25.6 10.8L24 16L22.4 10.8L17 9.5L22.4 8.2L24 3Z" fill="#C49A5A" />
+                  <path d="M6 12H15M33 12H42" stroke="#C49A5A" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+                </svg>
+              </div>
+              <p class="preview-title" id="preview-title">這些日子的辛苦過程，我們都看在眼裡</p>
+              <div class="preview-lines">
+                <span></span>
+                <span></span>
+                <span class="short"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 信封正面口袋（左、右、下三面精緻摺紙，SVG 無縫縮放） -->
+          <div class="envelope-pocket" aria-hidden="true">
+            <svg viewBox="0 0 440 290" preserveAspectRatio="none" class="pocket-svg">
+              <defs>
+                <linearGradient id="leftFoldGrad" x1="0" y1="0" x2="1" y2="0.6">
+                  <stop offset="0%" stop-color="#E7D6BF" />
+                  <stop offset="100%" stop-color="#DBC5A9" />
+                </linearGradient>
+                <linearGradient id="rightFoldGrad" x1="1" y1="0" x2="0" y2="0.6">
+                  <stop offset="0%" stop-color="#E5D3BB" />
+                  <stop offset="100%" stop-color="#D8C1A4" />
+                </linearGradient>
+                <linearGradient id="bottomFoldGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stop-color="#EFE2CF" />
+                  <stop offset="100%" stop-color="#E2CEB4" />
+                </linearGradient>
+                <filter id="foldShadow" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#6F5336" flood-opacity="0.16" />
+                </filter>
+              </defs>
+
+              <!-- 左摺翼 -->
+              <polygon points="0,0 226,154 0,290" fill="url(#leftFoldGrad)" />
+              <!-- 右摺翼 -->
+              <polygon points="440,0 214,154 440,290" fill="url(#rightFoldGrad)" />
+              <!-- 底部主摺翼（帶圓角頂點與微立體陰影） -->
+              <path
+                d="M 0,290 L 204,142 Q 220,130 236,142 L 440,290 Z"
+                fill="url(#bottomFoldGrad)"
+                filter="url(#foldShadow)"
+              />
+              <!-- 細緻燙金縫線質感邊框 -->
+              <path
+                d="M 16,282 L 207,151 Q 220,142 233,151 L 424,282"
+                fill="none"
+                stroke="#C5A26B"
+                stroke-width="1"
+                stroke-dasharray="3 4"
+                opacity="0.42"
+              />
+            </svg>
+          </div>
+
+          <!-- 信封頂部 3D 摺蓋 -->
+          <div class="envelope-flap-wrap" id="envelope-flap-wrap" aria-hidden="true">
+            <div class="envelope-flap" id="envelope-flap">
+              <!-- 摺蓋正面 -->
+              <div class="flap-face flap-face--front">
+                <svg viewBox="0 0 440 190" preserveAspectRatio="none" class="flap-svg">
+                  <defs>
+                    <linearGradient id="topFlapGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                      <stop offset="0%" stop-color="#F2E7D7" />
+                      <stop offset="72%" stop-color="#E8D8C2" />
+                      <stop offset="100%" stop-color="#DFCBB0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 0,0 L 440,0 L 238,166 Q 220,180 202,166 Z"
+                    fill="url(#topFlapGrad)"
+                  />
+                  <!-- 摺蓋內緣細緻金邊 -->
+                  <path
+                    d="M 20,10 L 420,10 L 234,157 Q 220,168 206,157 Z"
+                    fill="none"
+                    stroke="#C5A26B"
+                    stroke-width="1"
+                    opacity="0.45"
+                  />
+                </svg>
+              </div>
+              <!-- 摺蓋背面（打開時露出的溫潤香檳金花紋內襯） -->
+              <div class="flap-face flap-face--back">
+                <svg viewBox="0 0 440 190" preserveAspectRatio="none" class="flap-svg">
+                  <defs>
+                    <pattern id="liningDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                      <circle cx="11" cy="11" r="1.2" fill="#FFF7E8" opacity="0.5" />
+                      <path d="M11 4L12 10L18 11L12 12L11 18L10 12L4 11L10 10Z" fill="#FFF7E8" opacity="0.22" />
+                    </pattern>
+                    <linearGradient id="innerFlapGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                      <stop offset="0%" stop-color="#D2B486" />
+                      <stop offset="100%" stop-color="#DFC69F" />
+                    </linearGradient>
+                    <clipPath id="flapClip">
+                      <path d="M 0,0 L 440,0 L 238,166 Q 220,180 202,166 Z" />
+                    </clipPath>
+                  </defs>
+                  <path
+                    d="M 0,0 L 440,0 L 238,166 Q 220,180 202,166 Z"
+                    fill="url(#innerFlapGrad)"
+                  />
+                  <rect width="440" height="190" fill="url(#liningDots)" clip-path="url(#flapClip)" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 手工紅銅火漆封蠟印章（帶月桂星芒浮雕） -->
+          <div class="wax-seal-wrap" id="wax-seal">
+            <div class="wax-seal-glow" aria-hidden="true"></div>
+            <svg viewBox="0 0 110 110" class="wax-seal-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxBaseGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#C44D3E" />
+                  <stop offset="52%" stop-color="#9E3429" />
+                  <stop offset="100%" stop-color="#701E17" />
+                </radialGradient>
+                <radialGradient id="waxInnerGrad" cx="62%" cy="68%" r="65%">
+                  <stop offset="0%" stop-color="#B84336" />
+                  <stop offset="70%" stop-color="#8C2B22" />
+                  <stop offset="100%" stop-color="#6B1D16" />
+                </radialGradient>
+                <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E3B5" />
+                  <stop offset="48%" stop-color="#D8AF68" />
+                  <stop offset="100%" stop-color="#F1D59B" />
+                </linearGradient>
+                <filter id="waxDropShadow" x="-20%" y="-20%" width="145%" height="145%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4A1A13" flood-opacity="0.38" />
+                </filter>
+              </defs>
+
+              <!-- 不規則手工滴蠟外緣 -->
+              <path
+                d="M56,6 C71,5 85,12 94,24 C103,35 106,50 103,64 C100,79 90,93 76,99 C62,105 46,105 33,98 C19,91 9,78 7,63 C5,48 9,32 19,21 C29,10 42,7 56,6 Z"
+                fill="url(#waxBaseGrad)"
+                filter="url(#waxDropShadow)"
+              />
+              <!-- 外緣柔和反光高光 -->
+              <path
+                d="M23,28 C32,17 47,12 63,14"
+                fill="none"
+                stroke="#F2A999"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                opacity="0.35"
+              />
+              <!-- 壓印凹陷內圈 -->
+              <circle cx="55" cy="55" r="35" fill="url(#waxInnerGrad)" stroke="#752019" stroke-width="2" />
+              <circle cx="55" cy="55" r="31" fill="none" stroke="url(#goldFoilGrad)" stroke-width="1.15" opacity="0.72" />
+
+              <!-- 燙金浮雕：月桂葉環 + 閃耀星芒（象徵榮耀與努力） -->
+              <g fill="none" stroke="url(#goldFoilGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 左月桂弧 -->
+                <path d="M38,67 C31,58 32,45 40,38" />
+                <path d="M35,61 L30,58 M34,53 L29,51 M36,45 L32,42" />
+                <!-- 右月桂弧 -->
+                <path d="M72,67 C79,58 78,45 70,38" />
+                <path d="M75,61 L80,58 M76,53 L81,51 M74,45 L78,42" />
+              </g>
+              <!-- 中央榮耀之星 -->
+              <path
+                d="M55,34 L58.4,47.6 L71,51 L58.4,54.4 L55,68 L51.6,54.4 L39,51 L51.6,47.6 Z"
+                fill="url(#goldFoilGrad)"
+              />
+              <circle cx="55" cy="72" r="1.8" fill="url(#goldFoilGrad)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 向上滑動／點擊引導提示 -->
+      <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+        <div class="swipe-chevrons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </div>
+        <p class="hint-text" id="env-hint-text">點擊火漆印章，或向上滑動打開信封</p>
+        <div class="drag-progress-track">
+          <div class="drag-progress-fill" id="drag-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 展開後的慰勞信卡片 ==================== -->
+    <section
+      class="letter-overlay"
+      id="letter-overlay"
+      aria-hidden="true"
+      aria-label="慰勞信內容"
+    >
+      <article class="letter-card" id="letter-card">
+        <!-- 卡片內層細緻金線外框與四角裝飾 -->
+        <div class="card-frame" aria-hidden="true">
+          <span class="corner corner--tl"></span>
+          <span class="corner corner--tr"></span>
+          <span class="corner corner--bl"></span>
+          <span class="corner corner--br"></span>
+        </div>
+
+        <div class="card-scroll-area" id="card-scroll-area">
+          <!-- 卡片頂部徽章與標題 -->
+          <header class="card-header reveal-item" style="--delay: 0">
+            <div class="card-emblem" aria-hidden="true">
+              <svg viewBox="0 0 120 34" fill="none">
+                <path d="M8 17H42" stroke="#C5A26B" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+                <path d="M78 17H112" stroke="#C5A26B" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+                <!-- 迷你月桂與光芒 -->
+                <path d="M51 24 C46 19 47 12 52 8" stroke="#B68B4C" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M69 24 C74 19 73 12 68 8" stroke="#B68B4C" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M60 5 L62.2 13.8 L70 16 L62.2 18.2 L60 27 L57.8 18.2 L50 16 L57.8 13.8 Z" fill="#B68B4C" />
+              </svg>
+            </div>
+            <p class="card-eyebrow" id="letter-eyebrow">PROUD OF EVERY STEP</p>
+            <h2 class="card-title" id="letter-title">這些日子的辛苦過程，我們都看在眼裡</h2>
+          </header>
+
+          <!-- 信件內文 -->
+          <div class="card-body">
+            <p class="letter-greeting reveal-item" id="letter-greeting" style="--delay: 1">To 芝麻&蘇西：</p>
+
+            <div class="letter-paragraphs" id="letter-paragraphs">
+              <!-- 由 script.js 依照 content.js 動態填入段落 -->
+            </div>
+
+            <!-- 重點鼓勵金句卡 -->
+            <blockquote class="letter-quote reveal-item" id="letter-quote-wrap" style="--delay: 4">
+              <p id="letter-quote"></p>
+            </blockquote>
+
+            <p class="letter-closing reveal-item" id="letter-closing" style="--delay: 5"></p>
+          </div>
+
+          <!-- 署名與復古小印章 -->
+          <footer class="card-footer reveal-item" style="--delay: 6">
+            <div class="signature-block">
+              <p class="letter-signature" id="letter-signature">一直以妳們為榮的 老師</p>
+              <p class="letter-date" id="letter-date">2026.11.27 ・ 訓練慰勞小卡</p>
+            </div>
+            <div class="mini-stamp" id="letter-stamp" aria-hidden="true">辛苦了</div>
+          </footer>
+
+          <!-- 底部收起／重播按鈕 -->
+          <div class="card-actions reveal-item" style="--delay: 7">
+            <button type="button" class="close-envelope-btn" id="close-envelope-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 7L13.03 12.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>收進信封，再看一次</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
